@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alarm Clock</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Arial', sans-serif;
+        }
+        .alarm{
+            text-align: center;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background-repeat: no-repeat;
+            background-size: cover;
+            background-position: center;
+            min-height: 100vh;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+        .container{
+            text-align: center;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 40px;
+            border-radius: 30px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            max-width: 500px;
+            width: 100%;
+        }
+        button{
+            background-color: rgb(29, 162, 167);
+            border-radius: 20px;
+            color: white;
+            font-family: cursive;
+            height: 3rem;
+            padding: 0 30px;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+            margin-top: 20px;
+            transition: all 0.3s ease;
+        }
+        button:hover {
+            background-color: rgb(23, 130, 134);
+            transform: scale(1.05);
+        }
+        input{
+            border-radius: 20px;
+            height: 2rem;
+            width: 100%;
+            max-width: 300px;
+            padding: 10px;
+            border: 2px solid rgb(29, 162, 167);
+            font-size: 18px;
+            box-sizing: border-box;
+        }
+        label{
+            font-family: cursive;
+            color: rgb(79, 89, 88);
+        }
+        h1 {
+            color: rgb(29, 162, 167);
+            margin-bottom: 20px;
+        }
+        p{
+            font-size: 4rem;
+            color: white;
+            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.3);
+            margin: 20px 0;
+        }
+        #status {
+            color: rgb(79, 89, 88);
+            margin-top: 20px;
+            font-family: cursive;
+        }
+
+        /* Modal Popup Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            animation: fadeIn 0.3s ease;
+        }
+        .modal-content {
+            background: linear-gradient(135deg, #ff6b6b 0%, #ee5a6f 100%);
+            margin: 10% auto;
+            padding: 40px;
+            border-radius: 30px;
+            width: 90%;
+            max-width: 400px;
+            text-align: center;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            animation: slideDown 0.5s ease;
+        }
+        .modal-content h2 {
+            color: white;
+            font-size: 3rem;
+            margin: 20px 0;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+        .modal-content p {
+            color: white;
+            font-size: 1.5rem;
+            margin: 20px 0;
+        }
+        .close-btn {
+            background-color: white;
+            color: #ff6b6b;
+            border: none;
+            padding: 15px 40px;
+            font-size: 18px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+        .close-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        @keyframes slideDown {
+            from {
+                transform: translateY(-100px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            10%, 30%, 50%, 70%, 90% { transform: translateX(-10px); }
+            20%, 40%, 60%, 80% { transform: translateX(10px); }
+        }
+        .shake {
+            animation: shake 0.5s;
+        }
+    </style>
+</head>
+<body>
+    <div class="alarm">
+        <p>⏰ Alarm Clock</p>
+        <div class="container">
+            <label for="alarmTime"><h1>Set Alarm</h1></label>
+            <input type="time" id="alarmTime">
+            <button onclick="setAlarm()">Set Alarm ⏰</button>
+            <h3 id="status"></h3>
+        </div>
+    </div>
+
+    <!-- Modal Popup -->
+    <div id="alarmModal" class="modal">
+        <div class="modal-content shake">
+            <h2>⏰</h2>
+            <p>Time's Up!</p>
+            <p id="alarmTimeDisplay"></p>
+            <button class="close-btn" onclick="stopAlarm()">Stop Alarm</button>
+        </div>
+    </div>
+
+    <script>
+        let alarmTime;
+        let alarmInterval;
+        let alarmAudio;
+
+        function setAlarm() {
+            alarmTime = document.getElementById('alarmTime').value;
+            if (!alarmTime) {
+                alert("Please select a time for the alarm!");
+                return;
+            }
+            document.getElementById('status').textContent = "Alarm set for " + alarmTime;
+            
+            // Clear any existing interval
+            if (alarmInterval) {
+                clearInterval(alarmInterval);
+            }
+            
+            // Create audio element with alarm sound
+            alarmAudio = new Audio('https://www.soundjay.com/mechanical/sounds/alarm-clock-01.mp3');
+            alarmAudio.loop = true;
+            
+            alarmInterval = setInterval(checkAlarm, 1000);
+        }
+
+        function checkAlarm() {
+            const current = new Date();
+            const currentTime = current.toTimeString().slice(0, 5);
+            
+            if (currentTime === alarmTime) {
+                showAlarmPopup();
+                clearInterval(alarmInterval);
+            }
+        }
+
+        function showAlarmPopup() {
+            const modal = document.getElementById('alarmModal');
+            modal.style.display = 'block';
+            document.getElementById('alarmTimeDisplay').textContent = alarmTime;
+            
+            // Play alarm sound
+            if (alarmAudio) {
+                alarmAudio.play().catch(e => {
+                    console.log("Audio playback failed:", e);
+                });
+            }
+        }
+
+        function stopAlarm() {
+            const modal = document.getElementById('alarmModal');
+            modal.style.display = 'none';
+            
+            // Stop alarm sound
+            if (alarmAudio) {
+                alarmAudio.pause();
+                alarmAudio.currentTime = 0;
+            }
+            
+            document.getElementById('status').textContent = "Alarm dismissed";
+            alarmTime = null;
+        }
+
+        // Close modal when clicking outside of it
+        window.onclick = function(event) {
+            const modal = document.getElementById('alarmModal');
+            if (event.target == modal) {
+                stopAlarm();
+            }
+        }
+    </script>
+</body>
+</html>

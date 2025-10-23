@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bulb</title>
+</head>
+<body>
+    <img id="bulb" src="bulboff.png" alt="bulb" onclick="toggle()" height="400px" width="500px">
+    <script>
+        var image = document.getElementById("bulb");
+        function toggle(){
+            if(image.src.match("bulbon")){
+                image.src = "bulboff.png";
+            }else{
+                image.src = "bulbon.jpg";
+            }
+        }
+    </script>
+</body>
+</html>

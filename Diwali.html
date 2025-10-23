@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diwali 2025 - Festival of Lights</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            background: linear-gradient(135deg, #1a0a3e 0%, #2d1b4e 100%);
+            color: #fff;
+            overflow-x: hidden;
+            transition: background 1s ease;
+        }
+
+        body.lit {
+            background: linear-gradient(135deg, #ff6b35 0%, #f7931e 50%, #ffd700 100%);
+        }
+
+        .hero {
+            text-align: center;
+            padding: 60px 20px;
+            position: relative;
+        }
+
+        .hero h1 {
+            font-size: 4em;
+            color: #007bff;
+            text-shadow: 2px 2px 10px rgba(255, 215, 0, 0.5);
+            margin-bottom: 20px;
+            animation: glow 2s ease-in-out infinite;
+        }
+
+        @keyframes glow {
+            0%, 100% { text-shadow: 0 0 20px #ffd700, 0 0 30px #ff6b35; }
+            50% { text-shadow: 0 0 40px #ffd700, 0 0 60px #ff6b35; }
+        }
+
+        .diya-container {
+            margin: 40px auto;
+            cursor: pointer;
+            position: relative;
+            width: 150px;
+            height: 150px;
+        }
+
+        .diya {
+            width: 150px;
+            height: 150px;
+            position: relative;
+            transition: transform 0.3s;
+        }
+
+        .diya:hover {
+            transform: scale(1.1);
+        }
+
+        .diya-body {
+            width: 100px;
+            height: 60px;
+            background: linear-gradient(to bottom, #d4871f 0%, #8b5a00 100%);
+            border-radius: 0 0 50px 50px;
+            position: absolute;
+            left: 25px;
+            top: 50px;
+            border: 3px solid #6b4100;
+        }
+
+        .diya-top {
+            width: 80px;
+            height: 30px;
+            background: linear-gradient(to bottom, #ff9933 0%, #d4871f 100%);
+            border-radius: 50%;
+            position: absolute;
+            left: 35px;
+            top: 45px;
+            border: 2px solid #d4871f;
+        }
+
+        .flame {
+            width: 30px;
+            height: 50px;
+            background: linear-gradient(to top, #ff6600 0%, #ffcc00 50%, #fff 100%);
+            border-radius: 50% 50% 0 0;
+            position: absolute;
+            left: 60px;
+            top: 10px;
+            opacity: 0;
+            transform: scale(0);
+            transition: all 0.5s;
+            filter: blur(2px);
+        }
+
+        .flame.active {
+            opacity: 1;
+            transform: scale(1);
+            animation: flicker 1s ease-in-out infinite;
+        }
+
+        @keyframes flicker {
+            0%, 100% { transform: scale(1) translateY(0); }
+            50% { transform: scale(1.1) translateY(-5px); }
+        }
+
+        .instruction {
+            font-size: 1.2em;
+            color: #ffd700;
+            margin-top: 20px;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        .instruction.hide {
+            display: none;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        .firework {
+            position: fixed;
+            width: 4px;
+            height: 4px;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 9999;
+        }
+
+        .sections {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            opacity: 0;
+            transition: opacity 1s ease;
+        }
+
+        .sections.visible {
+            opacity: 1;
+        }
+
+        .section {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 40px;
+            border: 2px solid rgba(255, 215, 0, 0.3);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        body.lit .section {
+            background: rgba(255, 255, 255, 0.95);
+            color: #2d1b4e;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        .section:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 60px rgba(255, 215, 0, 0.4);
+        }
+
+        .section h2 {
+            font-size: 2.5em;
+            color: #ff6b35;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        body.lit .section h2 {
+            color: #d4871f;
+        }
+
+        .section-content {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        .section-image {
+            flex: 1;
+            min-width: 300px;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .section-image img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .section-text {
+            flex: 1;
+            min-width: 300px;
+            font-size: 1.2em;
+            line-height: 1.8;
+        }
+
+        body.lit .section-text {
+            color: #333;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px;
+            font-size: 1.1em;
+            color: #0037ff;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5em;
+            }
+            
+            .section {
+                padding: 20px;
+            }
+            
+            .section h2 {
+                font-size: 1.8em;
+            }
+            
+            .section-content {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="hero">
+        <h1>✨ Diwali 2025 ✨</h1>
+        <p style="font-size: 1.5em; color: #ffd700;">Festival of Lights</p>
+        
+        <div class="diya-container" id="diyaContainer">
+            <div class="diya">
+                <div class="flame" id="flame"></div>
+                <div class="diya-top"></div>
+                <div class="diya-body"></div>
+            </div>
+        </div>
+        
+        <p class="instruction" id="instruction">Click the Diya to light up your celebration! 🪔</p>
+    </div>
+
+    <div class="sections" id="sections">
+        <div class="section">
+            <h2>🎆 My Diwali Story 🎆</h2>
+            <div class="section-content">
+                <div class="section-image">
+                    <img src="https://d4804za1f1gw.cloudfront.net/wp-content/uploads/sites/106/2024/10/diwali-festival-lights-religion-celebration-religious-hindu-holiday-candles.png" alt="Diwali Celebration">
+                </div>
+                <div class="section-text">
+                    This Diwali holds a special place in my heart as it marks the celebration of new beginnings and cherished traditions. From lighting diyas with my family to decorating our home with vibrant rangoli, every moment was filled with joy and warmth. The sound of laughter, the aroma of delicious sweets, and the sparkle of fireworks created memories that will last forever. This year, I embraced the true spirit of Diwali by spreading light, love, and happiness to everyone around me.
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>My Festive Look 🧥</h2>
+            <div class="section-content">
+                <div class="section-text">
+                    For Diwali 2025, I chose a stunning traditional outfit that perfectly captured the essence of this beautiful festival.  The vibrant colors and traditional patterns made me feel connected to our rich cultural heritage while celebrating this auspicious occasion with style and grace.
+                </div>
+                <div class="section-image">
+                    <img src="sk.jpg" alt="Traditional Festive Attire">
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>🍬 My Favourite Sweet 🍬</h2>
+            <div class="section-content">
+                <div class="section-image">
+                    <img src="https://www.nestleprofessional.in/sites/default/files/2022-07/Kaju-Katli.jpg" alt="Indian Sweets">
+                </div>
+                <div class="section-text">
+                    No Diwali is complete without indulging in delicious traditional sweets! My all-time favorite is the classic Kaju Katli - those diamond-shaped, melt-in-your-mouth cashew fudge pieces covered with delicate silver leaf. The smooth texture, subtle sweetness, and rich nutty flavor make it absolutely irresistible. Every bite reminds me of the festive spirit and the love that goes into preparing these traditional delicacies. This year, I also enjoyed homemade gulab jamuns, barfis, and laddoos shared with family and friends.
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>🎯 My Diwali Resolution 🎯</h2>
+            <div class="section-content">
+                <div class="section-text">
+                    As we celebrate the triumph of light over darkness, I've made meaningful resolutions for this Diwali. I pledge to be more mindful and grateful for all the blessings in my life. I will make conscious efforts to reduce waste, celebrate eco-friendly festivals, and spread kindness wherever I go. I resolve to strengthen my bonds with family and friends, pursue personal growth, and contribute positively to my community. Just as the diya dispels darkness, I aim to bring light and positivity into the lives of those around me throughout the coming year.
+                </div>
+                <div class="section-image">
+                    <img src="https://assamtribune.com/h-upload/2021/11/02/1221487-diwali.webp" alt="Diwali Diyas">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>✨ Wishing you a Happy and Prosperous Diwali 2025! ✨</p>
+        <p>May the festival of lights illuminate your life with joy, peace, and prosperity! 🪔</p>
+    </footer>
+
+    <script>
+        const diyaContainer = document.getElementById('diyaContainer');
+        const flame = document.getElementById('flame');
+        const instruction = document.getElementById('instruction');
+        const sections = document.getElementById('sections');
+        const body = document.body;
+        let isLit = false;
+
+        diyaContainer.addEventListener('click', function() {
+            if (!isLit) {
+                isLit = true;
+                flame.classList.add('active');
+                body.classList.add('lit');
+                instruction.classList.add('hide');
+                sections.classList.add('visible');
+                
+                // Start fireworks
+                startFireworks();
+            }
+        });
+
+        function createFirework(x, y) {
+            const colors = ['#ff6b35', '#f7931e', '#ffd700', '#ff1744', '#00e676', '#00bcd4', '#e91e63'];
+            const particles = 30;
+            
+            for (let i = 0; i < particles; i++) {
+                const firework = document.createElement('div');
+                firework.className = 'firework';
+                firework.style.left = x + 'px';
+                firework.style.top = y + 'px';
+                firework.style.background = colors[Math.floor(Math.random() * colors.length)];
+                
+                document.body.appendChild(firework);
+                
+                const angle = (Math.PI * 2 * i) / particles;
+                const velocity = 2 + Math.random() * 3;
+                const vx = Math.cos(angle) * velocity;
+                const vy = Math.sin(angle) * velocity;
+                
+                animateFirework(firework, vx, vy);
+            }
+        }
+
+        function animateFirework(element, vx, vy) {
+            let posX = parseFloat(element.style.left);
+            let posY = parseFloat(element.style.top);
+            let opacity = 1;
+            let gravity = 0.15;
+            
+            function update() {
+                posX += vx;
+                posY += vy;
+                vy += gravity;
+                opacity -= 0.02;
+                
+                element.style.left = posX + 'px';
+                element.style.top = posY + 'px';
+                element.style.opacity = opacity;
+                
+                if (opacity > 0) {
+                    requestAnimationFrame(update);
+                } else {
+                    element.remove();
+                }
+            }
+            
+            update();
+        }
+
+        function startFireworks() {
+            let count = 0;
+            const maxFireworks = 15;
+            
+            const interval = setInterval(() => {
+                const x = Math.random() * window.innerWidth;
+                const y = Math.random() * (window.innerHeight / 2);
+                createFirework(x, y);
+                
+                count++;
+                if (count >= maxFireworks) {
+                    clearInterval(interval);
+                }
+            }, 300);
+        }
+    </script>
+</body>
+</html>
